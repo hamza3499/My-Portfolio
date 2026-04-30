@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: #00f5ff;
+    --secondary: #bf00ff;
+    --tertiary: #ff006e;
+    --background: #0a0a0a;
+  }
+  
+  html, body {
+    @apply bg-background text-white font-sans antialiased overflow-x-hidden;
+    /* Custom cursor uses default cursor hidden */
+    cursor: none; 
+  }
+
+  /* Make sure links and buttons hide default cursor if we use a custom one */
+  a, button, [role="button"] {
+    cursor: none;
+  }
+
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+}
+
+@layer utilities {
+  .text-glow-primary {
+    text-shadow: 0 0 10px rgba(0, 245, 255, 0.7), 0 0 20px rgba(0, 245, 255, 0.5);
+  }
+  .text-glow-secondary {
+    text-shadow: 0 0 10px rgba(191, 0, 255, 0.7), 0 0 20px rgba(191, 0, 255, 0.5);
+  }
+  .box-glow-primary {
+    box-shadow: 0 0 15px rgba(0, 245, 255, 0.3), inset 0 0 15px rgba(0, 245, 255, 0.1);
+  }
+  .glassmorphism {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+}
+
+/* Base custom selection color */
+::selection {
+  background-color: var(--primary);
+  color: #000;
+}
